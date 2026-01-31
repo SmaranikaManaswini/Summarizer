@@ -1,0 +1,423 @@
+.container {
+    width: 450px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+}
+
+.header h1 {
+    font-size: 1.8em; /* Further enlarged font size */
+    color: #333;
+    margin: 0; /* Adjusted for flex container */
+    font-weight: bold; /* Keep it bold */
+}
+
+#free-version {
+    color: #888;
+    font-size: 0.9em; /* Increased font size */
+    margin-top: 5px; /* Space from the h1 */
+    font-weight: bold;
+}
+
+.header > div[style="flex: 1;"] {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #555;
+}
+
+.radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.radio-group input[type="radio"] {
+    display: none;
+}
+
+.radio-group label {
+    background-color: #e0e0e0;
+    color: #333;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9em;
+    font-weight: 500;
+    border: 1px solid #ccc;
+    position: relative; /* For pseudo-element positioning */
+    padding-left: 30px; /* Make space for custom radio */
+}
+
+.radio-group label::before {
+    content: '';
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid #999;
+    background-color: #fff;
+    position: absolute;
+    left: 8px; /* Position the custom radio */
+    top: 50%;
+    transform: translateY(-50%);
+    transition: all 0.3s ease;
+}
+
+.radio-group input[type="radio"]:checked + label::before {
+    border-color: #4CAF50;
+    background-color: #4CAF50; /* Fill with green when checked */
+    box-shadow: inset 0 0 0 4px #fff; /* Inner circle effect */
+}
+
+.radio-group input[type="radio"]:checked + label {
+    background-color: #4CAF50;
+    color: white;
+    border-color: #4CAF50;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.button-group {
+    margin-top: 10px;
+    margin-bottom: 10px; /* Increased space below the API key button group */
+    text-align: center;
+}
+
+.form-group {
+    margin-top: 15px; /* Increased space above the Summary Results form group */
+    margin-bottom: 15px;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.4em; /* Increased font size */
+    font-weight: bold; /* Make it bold */
+    transition: background-color 0.3s ease;
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+}
+
+.btn-primary:active {
+    background-color: #004085;
+}
+
+.btn-primary.api-key-saved {
+    background-color: #4CAF50;
+}
+
+.btn-primary.api-key-saved:hover {
+    background-color: #45a049;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background-color 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+}
+
+.btn-secondary:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+.output-section {
+    margin-top: 25px;
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+.output-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    background-color: #f0f0f0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+#copy-summary-btn {
+    margin-right: 10px;
+}
+
+.output-header h3 {
+    margin: 0;
+    color: #333;
+    font-size: 1.1em;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.output-content {
+    padding: 15px;
+    min-height: 150px;
+    max-height: 300px;
+    overflow-y: auto;
+    font-size: 0.95em;
+    line-height: 1.6;
+    color: #444;
+}
+
+#summary-placeholder p.placeholder {
+    color: #000;
+    text-align: center;
+    padding: 30px 0;
+    font-size: 1.2em;
+}
+
+#summary-placeholder.generating p.placeholder .dots span {
+    animation: blink 1.4s infinite both;
+  }
+  
+  #summary-placeholder.generating p.placeholder .dots span:nth-child(1) {
+    animation-delay: 0s;
+  }
+  
+  #summary-placeholder.generating p.placeholder .dots span:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+  
+  #summary-placeholder.generating p.placeholder .dots span:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+  
+  @keyframes blink {
+    0% {
+      opacity: 0.2;
+    }
+    20% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0.2;
+    }
+  }
+
+.status-bar {
+    margin-top: 20px;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-size: 0.9em;
+    text-align: center;
+    color: #333;
+    background-color: #e7f3fe;
+    border: 1px solid #b7e0fe;
+    transition: all 0.3s ease;
+    display: none; /* Initially hide the status bar */
+}
+
+.status-bar.info {
+    background-color: #e7f3fe;
+    border-color: #b7e0fe;
+    color: #0056b3;
+}
+
+.status-bar.success {
+    background-color: #e6ffed;
+    border-color: #a3e9b1;
+    color: #28a745;
+}
+
+.status-bar.error {
+    background-color: #ffe6e6;
+    border-color: #ffb3b3;
+    color: #dc3545;
+}
+
+
+
+#token-info {
+    font-size: 0.8em;
+    color: #777;
+    margin-top: 10px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 4px;
+    background-color: #e0e0e0;
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%; /* Will be updated by JS */
+    background-color: #007bff;
+    border-radius: 2px;
+    animation: progress-animation 2s infinite linear;
+}
+
+@keyframes progress-animation {
+    0% {
+        width: 0%;
+        margin-left: 0%;
+    }
+    50% {
+        width: 30%;
+        margin-left: 70%;
+    }
+    100% {
+        width: 0%;
+        margin-left: 100%;
+    }
+}
+
+.timestamp {
+    color: #007bff;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.timestamp:hover {
+    color: #0056b3;
+}
+
+.summary-content ol.numbered-summary li,
+.summary-content ul.bullet-summary li {
+    margin-bottom: 8px; /* Add space between list items */
+}
+
+#api-keys-container {
+    margin-top: 5px; /* Adjusted from 15px */
+    margin-bottom: 25px; /* Adjusted from 15px */
+}
+
+#api-keys-container label {
+    display: block;
+    font-weight: bold;
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+
+#api-keys-container input[type="text"],
+#api-keys-container input[type="password"] {
+    width: 100%;
+    padding: 8px 40px 8px 8px; /* Add padding to the right for the icon */
+    border-radius: 5px;
+    border: 1px solid #e0e0e0;
+    box-sizing: border-box;
+    outline-color: #e0e0e0;
+}
+
+.api-key-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    /* Material Icons typically handle their own sizing and color */
+    /* Remove font-size and color to let Material Icons default */
+}
+
+#save-api-key-btn {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 15px;
+}
+
+#save-api-key-btn:hover {
+    background-color: #45a049;
+}
+
+.api-key-link {
+    display: block;
+    margin-top: 15px;
+    text-align: center;
+    color: #007bff; /* Revert to blue color */
+    font-weight: bold; /* Keep it bold */
+    font-size: 1.1em; /* Increased font size */
+    text-decoration: none; /* Keep text-decoration as none */
+}
+
+.api-key-link:hover {
+    text-decoration: underline;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+html::-webkit-scrollbar {
+    display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+html {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+    scroll-behavior: smooth;
+}
+
+.output-content {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+    scroll-behavior: smooth;
+}
+
+.output-content::-webkit-scrollbar {
+    display: none;
+}
+
+#gemini-steps-container p strong {
+    font-size: 1em; /* Increased font size for the heading */
+}

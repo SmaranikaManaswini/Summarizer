@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Summarize AI Kit </title>
+    <link rel="stylesheet" href="popup.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="https://www.glokalai.com/" target="_blank">
+                <img src="icons/lg.jpg" alt="Logo" style="width: 40px; vertical-align: middle; margin-right: 10px;">
+            </a>
+            <div style="flex: 1;">
+                <h1>Summarize AI Kit </h1>
+                <div style="font-size: 1.0em; color: #444; font-weight: bold; text-align: right;">(For Webpages & YouTube)</div>
+                <div id="free-version">Free Version</div>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button id="add-api-key-btn" class="btn-primary">Add Your API Key</button>
+        </div>
+
+        <div id="api-keys-container" style="display: none;">
+            <label for="gemini-api-key">Gemini API Key</label>
+            <div class="api-key-wrapper">
+                <input type="password" id="gemini-api-key" placeholder="Enter your Gemini API Key" />
+                <i class="material-icons toggle-password">visibility_off</i>
+            </div>
+            
+            <label for="openai-api-key">OpenAI API Key</label>
+            <div class="api-key-wrapper">
+                <input type="password" id="openai-api-key" placeholder="Enter your OpenAI API Key" />
+                <i class="material-icons toggle-password">visibility_off</i>
+            </div>
+
+            <a href="https://aistudio.google.com/app/apikey" target="_blank" class="api-key-link">Create your Own Gemini API Key - For New Users</a>
+            <div id="gemini-steps-container" style="background-color: #fffacd; border: 1px solid #ffebcd; padding: 10px; border-radius: 5px; margin-top: 10px; font-size: 0.9em; color: #333;">
+                <p><strong>Steps to create Gemini API Key:</strong></p>
+                <ol>
+                    <li>Click on <a href="https://aistudio.google.com/app/apikey" target="_blank">Create your Own Gemini API Key - For New Users</a>.</li>
+                    <li>Click on "<strong>Create New API Key</strong>" and create your new API key.</li>
+                    <li>Copy and paste the key in "<strong> Gemini API Key</strong> " field.</li>
+                </ol>
+            </div>
+            
+            <div id="api-key-error-msg" style="color: red; font-size: 0.9em; margin-top: 10px; display: none; text-align: center;"></div>
+            
+            <button id="save-api-key-btn">Save Keys</button>
+        </div>
+        
+        <div class="form-group">
+            <label id="summary-results-label"><strong>Summary Results:</strong></label>
+            <div class="radio-group">
+                <input type="radio" id="length-5" name="summary-length" value="5" checked>
+                <label for="length-5">5 Bullet Points</label>
+                
+                <input type="radio" id="length-10" name="summary-length" value="10">
+                <label for="length-10">10 Bullet Points</label>
+                
+                <input type="radio" id="length-comp" name="summary-length" value="comprehensive">
+                <label for="length-comp">Comprehensive</label>
+            </div>
+        </div>
+        
+        <div class="button-group">
+            <button id="summarize-btn" class="btn-primary">
+                ✨ Generate Summary
+            </button>
+            <span style='color: #888; font-size: 1.0em; display: block; text-align: center; margin-top: 5px; font-weight: bold;'>Click to Generate Summary</span>
+        </div>
+        
+        <div class="output-section">
+            <div class="output-header">
+                <h3>📝 Summary</h3>
+                <div>
+                    <button id="copy-summary-btn" class="btn-secondary" disabled>
+                        <i class="material-icons" style="font-size: 1em; vertical-align: middle;">content_copy</i> Copy
+                    </button>
+                    <button id="export-pdf" class="btn-secondary" disabled>
+                        📥 Export PDF
+                    </button>
+                </div>
+            </div>
+            <div id="summary-placeholder" class="output-content">
+                <p class="placeholder">Your summary will appear here<span class="dots">...</span></p>
+            </div>
+            <div id="summary-output" class="output-content" style="display: none;">
+            </div>
+        </div>
+        
+        <div id="status-bar" class="status-bar">
+            <div id="progress-bar" style="display: none;"></div>
+            <div id="token-info"></div>
+        </div>
+    </div>
+    
+    <script src="./lib/jspdf.umd.min.js"></script>
+    <script src="popup.js" type="module"></script>
+</body>
+</html>
